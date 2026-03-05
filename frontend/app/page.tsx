@@ -15,21 +15,42 @@ export default function Home() {
       .then((data) => {
         dispatch(setHabits(data));
       })
-      .catch((error) => console.error("Error al obtener hábitos:", error));
+      .catch((error) => console.error("Error:", error));
   }, [dispatch]);
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Mis Hábitos</h1>
+    <div className="min-h-screen bg-gray-100 p-10">
+      <h1 className="text-3xl font-bold mb-8 text-center">
+        Habit Tracker 
+      </h1>
 
       {habits.length === 0 ? (
-        <p>No hay hábitos registrados</p>
+        <p className="text-center text-gray-500">
+          No hay hábitos registrados
+        </p>
       ) : (
-        <ul>
+        <div className="grid gap-6 max-w-xl mx-auto">
           {habits.map((habit: any, index: number) => (
-            <li key={index}>{habit.name}</li>
+            <div
+              key={index}
+              className="bg-white shadow-lg rounded-xl p-6"
+            >
+              <h2 className="text-xl font-semibold mb-4">
+                {habit.name}
+              </h2>
+
+              {/* Barra de progreso */}
+              <div className="w-full bg-gray-300 rounded-full h-4 mb-4">
+                <div className="bg-green-500 h-4 rounded-full w-2/5"></div>
+              </div>
+
+              {/* Botón Done (no funciona aun) */}
+              <button className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                Done
+              </button>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
