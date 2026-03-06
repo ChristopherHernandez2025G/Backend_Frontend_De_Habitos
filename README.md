@@ -1,4 +1,4 @@
-# Habit Tracker - Semana 2
+# Habit Tracker - Semana 3 
 
 Tecnologías utilizadas:
 
