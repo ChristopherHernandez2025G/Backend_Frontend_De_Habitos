@@ -15,6 +15,9 @@ const habitSchema = new mongoose.Schema({
     completedToday: {
         type: Boolean,
         default: false
+    },
+    lastCompleted: {
+        type: Date
     }
 }, {
     timestamps: true

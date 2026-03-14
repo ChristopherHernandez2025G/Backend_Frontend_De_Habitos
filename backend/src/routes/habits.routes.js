@@ -57,4 +57,53 @@ router.delete("/:id", async (req, res) => {
     }
 });
 
+// MARCAR HÁBITO COMO DONE
+
+router.put("/:id/complete", async (req, res) => {
+
+    try {
+
+        const habit = await Habit.findById(req.params.id);
+
+        if (!habit) {
+            return res.status(404).json({ message: "Hábito no encontrado" });
+        }
+
+        const today = new Date();
+        const lastCompleted = habit.lastCompleted;
+
+        if (lastCompleted) {
+
+            const diffTime = today - lastCompleted;
+            const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+            if (diffDays < 1) {
+                return res.json(habit);
+            }
+
+            if (diffDays < 2) {
+                habit.streak += 1;
+            } else {
+                habit.streak = 1;
+            }
+
+        } else {
+            habit.streak = 1;
+        }
+
+        habit.lastCompleted = today;
+        habit.completedToday = true;
+
+        await habit.save();
+
+        res.json(habit);
+
+    } catch (error) {
+
+        res.status(500).json({ message: error.message });
+
+    }
+
+});
+
 module.exports = router;
