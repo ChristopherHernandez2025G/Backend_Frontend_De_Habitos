@@ -1,4 +1,4 @@
-# Habit Tracker - Semana 2
+# Habit Tracker - Semana 4
 
 Tecnologías utilizadas:
 
@@ -101,3 +101,14 @@ El frontend realiza una petición GET al backend para obtener todos los hábitos
 ✔ Integración de request GET al backend  
 ✔ Conexión a MongoDB Atlas  
 ✔ Organización del proyecto en carpetas backend y frontend  
+
+---
+
+## Semana 4
+
+Implementación de:
+
+- Botón "Done" ahora funcional para marcar hábitos completados
+- Endpoint PUT /api/habits/:id/complete
+- Barra de progreso dinámica basada en el streak
+- Integración frontend (Next.js) con backend (Express + MongoDB)
