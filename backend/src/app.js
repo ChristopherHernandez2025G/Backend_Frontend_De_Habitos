@@ -4,6 +4,8 @@ require("dotenv").config();
 
 const connectDB = require("./config/db");
 const habitRoutes = require("./routes/habits.routes");
+const authRoutes = require("./routes/auth.routes");
+
 const app = express();
 
 connectDB();
@@ -16,6 +18,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/habits", habitRoutes);
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 

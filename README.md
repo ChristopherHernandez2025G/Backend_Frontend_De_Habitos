@@ -1,4 +1,4 @@
-# Habit Tracker - Semana 2
+# Habit Tracker
 
 Tecnologías utilizadas:
 
@@ -101,3 +101,33 @@ El frontend realiza una petición GET al backend para obtener todos los hábitos
 ✔ Integración de request GET al backend  
 ✔ Conexión a MongoDB Atlas  
 ✔ Organización del proyecto en carpetas backend y frontend  
+
+---
+
+## Semana 4
+
+Implementación de:
+
+- Botón "Done" ahora funcional para marcar hábitos completados
+- Endpoint PUT /api/habits/:id/complete
+- Barra de progreso dinámica basada en el streak
+- Integración frontend (Next.js) con backend (Express + MongoDB)
+
+## Semana 5
+
+En esta semana se implementaron mejoras importantes en el proyecto Habit Tracker, enfocadas en la seguridad y la interacción completa entre frontend y backend.
+
+### Autenticación
+- Se implementó registro de usuarios con encriptación de contraseñas usando bcrypt.
+- Se desarrolló el login de usuarios con generación de token JWT.
+- Se protegieron las rutas del backend mediante middleware de autenticación.
+
+### Integración Frontend - Backend
+- Se integró el login desde el frontend en Next.js.
+- Se almacenó el token en el navegador (localStorage).
+- Se envía el token en cada petición al backend para acceder a rutas protegidas.
+
+### Gestión de hábitos
+- Se implementó la visualización de hábitos desde el backend.
+- Se agregó la funcionalidad para marcar hábitos como completados (Done).
+- Se desarrolló el flujo para crear nuevos hábitos desde el frontend.
